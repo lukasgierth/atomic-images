@@ -18,7 +18,6 @@ modules:
       packages:
         - cosign # will be replaced by my version
         - filelight
-        - firewall-config
         - kcharselect
         - khelpcenter
         - kjournald
