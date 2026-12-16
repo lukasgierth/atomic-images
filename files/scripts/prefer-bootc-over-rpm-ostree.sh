@@ -30,7 +30,7 @@ function rpm-ostree
         /usr/bin/rpm-ostree
     else if echo $argv | string match -rq '(^|\s)(update|upgrade)($|\s)'
         echo "ERROR: Don't use 'rpm-ostree update/upgrade', use 'sudo bootc update/upgrade' instead."
-        echo "       Some functionality like kargs.d is only available when using bootc, hence why we slowly deprecatec rpm-ostree."
+        echo "       Some functionality like kargs.d is only available when using bootc, hence why we slowly deprecate rpm-ostree."
     else if echo $argv | string match -rq '(^|\s)rebase($|\s)'
         echo "ERROR: Don't use 'rpm-ostree rebase', use 'sudo bootc switch' instead."
         echo "       Some functionality like kargs.d is only available when using bootc, hence why we slowly deprecate rpm-ostree."
@@ -46,12 +46,7 @@ EOF
 cat <<'EOF' >/etc/profile.d/bootc.sh
 if [ "$EUID" -ne 0 ]; then
     bootc() {
-        # Check if the command is already running with sudo
-        if [ "$EUID" -eq 0 ]; then
-            /usr/bin/bootc "$@"
-        else
-            sudo /usr/bin/bootc "$@"
-        fi
+        sudo /usr/bin/bootc "$@"
     }
 fi
 EOF
@@ -60,11 +55,7 @@ EOF
 cat <<'EOF' >/usr/share/fish/vendor_conf.d/bootc.fish
 if test (id -u) -ne 0
     function bootc
-        if test (id -u) -eq 0
-            /usr/bin/bootc $argv
-        else
-            sudo /usr/bin/bootc $argv
-        end
+        sudo /usr/bin/bootc $argv
     end
 end
 EOF
