@@ -53,7 +53,7 @@ jobs:
 
       - name: Build ISO
         id: build
-        uses: osbuild/bootc-image-builder-action@main
+        uses: osbuild/bootc-image-builder-action@v0.0.2
         with:
           # builder-image: "quay.io/centos-bootc/bootc-image-builder:latest"
           config-file: ${{ matrix.config }}
