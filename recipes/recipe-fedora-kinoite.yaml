@@ -7,7 +7,6 @@ image-version: 45
 
 modules:
   - type: dnf
-    cleanup: true
     install:
       packages:
         - dolphin-plugins
